@@ -4432,18 +4432,18 @@ void main() {
           #endif
           gl_FragColor=vec4(c,smoothstep(.15,.41,v.a)*spec.w);
 
-        }`}),M=new $t(x,E);M.renderOrder=y==="far"?-105:y==="body"?-100:-80,M.frustumCulled=!1,i.add(M)}for(let p in l)_(l[p],p);let g=V_(i,t,r,o);return H_(i,t,r,o),{update(p,y,v,x){n.value=x?1:0,s.value=v,o.value=p,r.value=y,g.visible=y>.005}}}function V_(i,t,e,n){let s=new Kt,r=[],o=[];for(let l=0;l<6100;l++){let h=t()*Ss,u=t()*1.2-.2,f=Math.sqrt(1-u*u);r.push(f*Math.cos(h)*375,u*375,f*Math.sin(h)*375),o.push(t())}s.setAttribute("position",new Bt(r,3)),s.setAttribute("seed",new Bt(o,1));let a=new He({uniforms:{night:e,time:n},transparent:!0,depthWrite:!1,blending:qi,vertexShader:`attribute float seed; uniform float time; varying float glow;
+        }`}),M=new $t(x,E);M.renderOrder=y==="far"?-105:y==="body"?-100:-80,M.frustumCulled=!1,i.add(M)}for(let p in l)_(l[p],p);let g=V_(i,t,r,o);return H_(i,t,r,o),{update(p,y,v,x){n.value=x?1:0,s.value=v,o.value=p,r.value=y,g.visible=y>.005}}}function V_(i,t,e,n){let s=new Kt,r=[],o=[];for(let l=0;l<2200;l++){let h=t()*Ss,u=t()*1.2-.2,f=Math.sqrt(1-u*u);r.push(f*Math.cos(h)*375,u*375,f*Math.sin(h)*375),o.push(t())}s.setAttribute("position",new Bt(r,3)),s.setAttribute("seed",new Bt(o,1));let a=new He({uniforms:{night:e,time:n},transparent:!0,depthWrite:!1,blending:qi,vertexShader:`attribute float seed; uniform float time; varying float glow;
       void main(){
         gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);
         glow=.65+.35*sin(time*1.7+seed*313.);
-        gl_PointSize=1.6+seed*3.7+12.*step(.938,seed)*glow;
+        gl_PointSize=1.5+seed*3.2+10.*step(.96,seed)*glow;
       }`,fragmentShader:`varying float glow;uniform float night;
       void main(){
         vec2 q=abs(gl_PointCoord-.5)*2.;
         float a=exp(-6.*length(q))+.74*pow(max(0.,1.-q.x-q.y),2.);
         a+=.41*exp(-27.*min(q.x,q.y)-2.*max(q.x,q.y));
-        gl_FragColor=vec4(1.,.92,.75,glow*night*a*1.43);
-      }`}),c=new yi(s,a);return c.frustumCulled=!1,c.renderOrder=-110,i.add(c),c}function H_(i,t,e,n){let s=new Kt,r=[],o=[];for(let l=0;l<415;l++){let h=t()*Ss,u=7+t()*32,f=t()<.7?t()*12-1:t()*32-8;r.push(Math.sin(h)*u,f,Math.cos(h)*u*.78),o.push(t())}s.setAttribute("position",new Bt(r,3)),s.setAttribute("seed",new Bt(o,1));let a=new He({uniforms:{night:e,time:n},transparent:!0,depthWrite:!1,blending:qi,vertexShader:`attribute float seed;
+        gl_FragColor=vec4(1.,.92,.75,glow*night*a*1.15);
+      }`}),c=new yi(s,a);return c.frustumCulled=!1,c.renderOrder=-110,i.add(c),c}function H_(i,t,e,n){let s=new Kt,r=[],o=[];for(let l=0;l<135;l++){let h=t()*Ss,u=7+t()*32,f=t()<.7?t()*12-1:t()*32-8;r.push(Math.sin(h)*u,f,Math.cos(h)*u*.78),o.push(t())}s.setAttribute("position",new Bt(r,3)),s.setAttribute("seed",new Bt(o,1));let a=new He({uniforms:{night:e,time:n},transparent:!0,depthWrite:!1,blending:qi,vertexShader:`attribute float seed;
       varying float power;
       uniform float night,time,sunset;
       void main(){
@@ -4451,7 +4451,7 @@ void main() {
         vec3 p=position+vec3(.49*sin(t),.62*cos(t*.6),.64*cos(t));
         vec4 mv=viewMatrix*vec4(p,1.);
         gl_Position=projectionMatrix*mv;
-        power=pow(.5+.5*sin(t*2.33),3.)*(.77+.55*night)*smoothstep(.45,2.,-mv.z);
+        power=pow(.5+.5*sin(t*2.33),3.)*(.68+.25*night)*smoothstep(.45,2.,-mv.z);
         gl_PointSize=clamp(655./max(.1,-mv.z),5.,27.)*(.63+power);
       }`,fragmentShader:`varying float power;
       void main(){

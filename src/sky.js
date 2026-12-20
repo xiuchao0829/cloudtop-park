@@ -247,7 +247,7 @@ export async function buildSky(scene) {
 
 function makeStars(scene,random,night,time){
   const geo=new T.BufferGeometry(),pos=[],seeds=[]
-  for(let i=0;i<6100;i++){
+  for(let i=0;i<2200;i++){
     const a=random()*tau, y=random()*1.2-.2, r=Math.sqrt(1-y*y)
     pos.push(r*Math.cos(a)*375,y*375,r*Math.sin(a)*375)
     seeds.push(random())
@@ -260,14 +260,14 @@ function makeStars(scene,random,night,time){
       void main(){
         gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);
         glow=.65+.35*sin(time*1.7+seed*313.);
-        gl_PointSize=1.6+seed*3.7+12.*step(.938,seed)*glow;
+        gl_PointSize=1.5+seed*3.2+10.*step(.96,seed)*glow;
       }`,
     fragmentShader:`varying float glow;uniform float night;
       void main(){
         vec2 q=abs(gl_PointCoord-.5)*2.;
         float a=exp(-6.*length(q))+.74*pow(max(0.,1.-q.x-q.y),2.);
         a+=.41*exp(-27.*min(q.x,q.y)-2.*max(q.x,q.y));
-        gl_FragColor=vec4(1.,.92,.75,glow*night*a*1.43);
+        gl_FragColor=vec4(1.,.92,.75,glow*night*a*1.15);
       }`})
   const stars=new T.Points(geo,mat)
   stars.frustumCulled=false
@@ -278,7 +278,7 @@ function makeStars(scene,random,night,time){
 
 function motes(scene,random,night,time){
   const geo=new T.BufferGeometry(),positions=[],seeds=[]
-  for(let j=0;j<415;j++){
+  for(let j=0;j<135;j++){
     const a=random()*tau,r=7+random()*32
     const y=random()<.7?random()*12-1:random()*32-8
     positions.push(Math.sin(a)*r,y,Math.cos(a)*r*.78)
@@ -296,7 +296,7 @@ function motes(scene,random,night,time){
         vec3 p=position+vec3(.49*sin(t),.62*cos(t*.6),.64*cos(t));
         vec4 mv=viewMatrix*vec4(p,1.);
         gl_Position=projectionMatrix*mv;
-        power=pow(.5+.5*sin(t*2.33),3.)*(.77+.55*night)*smoothstep(.45,2.,-mv.z);
+        power=pow(.5+.5*sin(t*2.33),3.)*(.68+.25*night)*smoothstep(.45,2.,-mv.z);
         gl_PointSize=clamp(655./max(.1,-mv.z),5.,27.)*(.63+power);
       }`,
     fragmentShader:`varying float power;
