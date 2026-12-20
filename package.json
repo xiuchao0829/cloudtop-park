@@ -1,0 +1,22 @@
+{
+  "name": "cloudtop-park",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "云端游乐园 · 第一人称梦幻乐园",
+  "scripts": {
+    "build": "node build.mjs",
+    "clouds": "node bake-clouds.mjs",
+    "dev": "node build.mjs --serve",
+    "test": "node tests/motion.mjs && node tests/check.mjs",
+    "test:stability": "node tests/stability.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.66.0"
+  }
+}

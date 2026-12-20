@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#add2ff">
+<title>云端游乐园 · Cloudtop Park</title>
+<link rel="icon" href="{{favicon}}">
+<style>{{css}}</style>
+<!-- {{credits}} -->
+</head>
+<body data-mode="orbit">
+<main>
+  <canvas id="park" aria-label="云端游乐园的三维场景。拖动环顾，点击游乐设施进入第一人称。"></canvas>
+  <div id="mist"></div>
+  <div id="waiting" role="status">{{rainbow-cloud:duotone}}<span>正在搭建云端乐园…</span></div>
+  <div id="hud">
+    <header>
+      <div id="brand">
+        <h1>云端游乐园<b>{{sparkle:fill}}</b><i>{{sparkle:fill}}</i></h1>
+        <p lang="en"><i></i>Cloudtop Park<i></i></p>
+      </div>
+      <button id="back" class="frost pill" title="返回全景  ·  Esc">{{arrow-left}}<span></span></button>
+      <div id="tools">
+        <button class="frost" id="sound" aria-label="开启音乐与环境音" aria-pressed="false" title="音乐与环境音  ·  M">{{speaker-slash}}{{speaker-high}}</button>
+        <button class="frost" id="light" aria-label="切换到黄昏" data-phase="0" title="切换到黄昏  ·  N">{{sun-horizon:duotone}}{{moon-stars:duotone}}{{sun:duotone}}</button>
+        <button class="frost" id="photo" aria-label="保存照片" title="保存照片  ·  P">{{camera}}</button>
+        <button class="frost" id="full" aria-label="全屏" aria-pressed="false" title="全屏  ·  F">{{arrows-out}}{{arrows-in}}</button>
+        <button class="frost" id="help" aria-label="游玩指南" title="游玩指南">{{question}}</button>
+      </div>
+    </header>
+    <section id="home">
+      <p id="tip">{{mouse-simple}}<span>拖动旋转&nbsp; · &nbsp;滚轮缩放</span></p>
+      <nav id="dock" class="frost" aria-label="直接乘坐游乐设施"></nav>
+    </section>
+    <div class="corner">
+      <button class="frost pill" id="list">{{ticket:duotone}}<span>游乐项目</span></button>
+      <button class="pill primary" id="walk">{{person-simple-walk}}<span>入园漫游</span>{{caret-right:bold}}</button>
+    </div>
+    <div id="controls">
+      <div id="stick" aria-label="漫游方向摇杆"><div></div></div>
+      <div id="action">
+        <button id="play" class="primary pill" hidden>{{sparkle:fill}}<span></span><kbd>E</kbd></button>
+        <div id="guide"></div>
+      </div>
+    </div>
+    <div id="float" hidden></div>
+    <div id="toast" role="status"></div>
+  </div>
+</main>
+<dialog id="picker" class="frost">
+  <form method="dialog"><button aria-label="关闭选单">{{x}}</button></form>
+  <h2>游乐项目</h2>
+  <p>选择项目，进入第一人称体验</p>
+  <nav id="grid"></nav>
+</dialog>
+<dialog id="manual" class="frost">
+  <form method="dialog"><button aria-label="关闭指南">{{x}}</button></form>
+  <h2>游玩指南</h2>
+  <article>{{binoculars:duotone}}<div><h3>俯瞰乐园</h3><p>拖动画面旋转，滚轮或双指缩放。直接点场景里的设施或底部图标，就可以上车。数字键 1–9 也能切换项目。</p></div></article>
+  <article>{{footprints:duotone}}<div><h3>入园漫游</h3><p>拖动转头，用 WASD、方向键或左下摇杆走动。按住 Shift 快走，也能点地面前进，点台阶自动过桥。靠近设施按 E 体验。</p></div></article>
+  <article>{{ticket:duotone}}<div><h3>坐上游乐设施</h3><p>拖动环顾四周，用粉色按钮或空格键互动。过山车按住冲刺，跳楼机点按下落，在城堡阳台可以放烟花。</p></div></article>
+  <article>{{sparkle:duotone}}<div><h3>漫游小彩蛋</h3><p>点气泡和花丛试试看。按 N 切换白天、黄昏和夜景，M 开关音乐与环境音，P 拍照，H 隐藏或显示界面。按 Esc 返回全景。</p></div></article>
+  <form method="dialog"><button class="primary pill">继续游玩</button></form>
+</dialog>
+<script>{{js}}</script>
+</body></html>
