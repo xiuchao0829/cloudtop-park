@@ -417,7 +417,7 @@ async function start(){
     const paused=modal()
     const delta=paused?0:dt
     t+=delta
-    const blend=reduced?1:1-Math.exp(-dt*3.6)
+    const blend=reduced?1:1-Math.exp(-dt*1.35)
     night+=((phase===2?1:0)-night)*blend
     sunset+=((phase===1?1:0)-sunset)*blend
     const doing=action||queued||t<pulse
