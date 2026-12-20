@@ -432,12 +432,12 @@ async function start(){
     land.garden.detailAt(camera.position)
     marker.visible=!!target;marker.scale.setScalar(1+.18*sin(t*6))
     FX.update(t,camera)
-    renderer.render(scene,camera)
-    if(++frames===1)body.classList.add('ready')
     if(frames>24&&!paused&&!document.hidden&&px>.88){
       slow=elapsed>.052?slow+1:Math.max(0,slow-1)
       if(slow>36){px=Math.max(.86,px*.78);resize(px);slow=0}
     }
+    renderer.render(scene,camera)
+    if(++frames===1)body.classList.add('ready')
     requestAnimationFrame(render)
   }
   syncUI()
